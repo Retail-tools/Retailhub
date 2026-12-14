@@ -291,11 +291,18 @@
     document.getElementById("currentYear").textContent = new Date().getFullYear();
 
     const footerLinks = document.getElementById("footerToolLinks");
-    tools.forEach(tool => {
-        const li = document.createElement("li");
-        li.innerHTML = `<a href="${getToolURL(tool)}">${tool.name}</a>`;
-        footerLinks.appendChild(li);
-    });
+    const registryTools = (window.AHP_REGISTRY && Array.isArray(window.AHP_REGISTRY.tools)) ? window.AHP_REGISTRY.tools : [];
+    if (footerLinks) {
+        registryTools.forEach(tool => {
+            if (!tool || !tool.url || !tool.name) return;
+            const li = document.createElement("li");
+            const a = document.createElement("a");
+            a.href = tool.url;
+            a.textContent = tool.name;
+            li.appendChild(a);
+            footerLinks.appendChild(li);
+        });
+    }
 
     const scrollBtn = document.getElementById("scrollTop");
     window.addEventListener("scroll", () => {

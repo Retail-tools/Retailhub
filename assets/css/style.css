@@ -792,6 +792,11 @@ footer{ background:var(--primary-dark); color:#C7D2E0; margin-top:70px; position
     .role-card-head{ flex-direction:column; }
 }
 
+/* Mobile: keep the qualifications table inside the screen */
+@media(max-width:600px){
+    .edu-table th,.edu-table td{ padding:10px 8px; font-size:12.5px; }
+}
+
 /*==================================================================
     PRINT
 ==================================================================*/
