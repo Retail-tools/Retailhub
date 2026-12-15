@@ -157,6 +157,13 @@ $("#burger").addEventListener("click", function () { var o = $("#links").classLi
 $$("#links a").forEach(function (a) { a.addEventListener("click", function () { $("#links").classList.remove("open"); }); });
 window.addEventListener("pageshow", function () { recents = load("ahp-recent", []); renderStatic(); });
 
-renderCats(); renderAll(); renderStatic();
+/* hero: category quick-links + moving strip of every tool */
+function renderHero() {
+  var q = $("#heroCats"), tr = $("#heroTrack");
+  if (q) q.innerHTML = cats.map(function (c) { return '<button class="hq c-' + c + '" data-cat="' + c + '" data-jump>' + icon(R.categories[c].icon) + esc(catName(c)) + "</button>"; }).join("");
+  if (tr) { var one = tools.map(function (t) { return '<a class="h2-pill c-' + t.category + '" href="' + t.url + '" data-launch="' + t.id + '" tabindex="-1"><span class="ico">' + icon(t.icon) + "</span>" + esc(t.name) + "</a>"; }).join(""); tr.innerHTML = one + one; }
+}
+document.addEventListener("click", function (e) { if (e.target.closest("[data-jump]")) setTimeout(function () { $("#tools").scrollIntoView({ behavior: RM ? "auto" : "smooth" }); }, 30); });
+renderCats(); renderAll(); renderStatic(); renderHero();
 if (DEV) console.info("[Audit HUB] " + tools.length + " tools, " + cats.length + " categories loaded.");
 })();
