@@ -16,6 +16,6 @@ The build checks for: missing index.html or tool.json, invalid JSON, placeholder
 ## Files
 - `index.html`, `assets/css/hub.css`, `assets/js/hub.js`: the portal
 - `data/tools.js`: generated registry (do not hand-edit)
-- `assets/js/hub-shell.js`: shared pill for tool pages
+- `assets/js/hub-shell.js`: shared back pill and top credit strip for tool pages
 - `about.html` and `assets/css/style.css`: older about page, unchanged
 - `.nojekyll`, `vercel.json`: GitHub Pages / Vercel deploy files

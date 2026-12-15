@@ -617,4 +617,5 @@ const TPL={master:[['Article','EAN','Brand','Brand Name','Sub Brand','Category',
 tplBody.innerHTML=KEYS.map(k=>`<p style="margin:6px 0"><button class="act ghost" onclick="tpl('${k}')">Download Sample ${SPECS[k].label.replace(' / Physical Stock','')}.xlsx</button></p>`).join('');
 function tpl(k){const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(TPL[k].concat([[],['SAMPLE DATA — NOT FOR ACTUAL AUDIT PROCESSING']]));
  XLSX.utils.book_append_sheet(wb,ws,'Sample');XLSX.writeFile(wb,'Sample '+SPECS[k].label.replace(' / Physical Stock','')+'.xlsx')}
-</script></body></html>
+</script><!-- ahp-shell --><script src="../../data/tools.js"></script><script src="../../assets/js/hub-shell.js"></script><!-- /ahp-shell -->
+</body></html>
