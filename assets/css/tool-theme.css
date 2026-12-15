@@ -1,0 +1,44 @@
+/* AUDIT HUB PRO — tool colour layer (v7 "Spectrum"). Loaded on every tool page by hub-shell.js.
+   Only re-maps each tool's own brand colour variables so the tool matches its card colour on the
+   portal (site navy + the tool's category accent). Layout, features and exports are untouched.
+   ReportIQ and RetailIQ keep their report brand colours (they are set per client inside the tool). */
+
+/* ---- Inventory (green / teal) ---- */
+html[data-ahp-tool="inventory-verification-New"],html[data-ahp-tool="inventory-verification-Old"]{
+  --navy:#13295c;--navy-deep:#0b1636;--navy-light:#1d3a7a;--brand-blue:#16a34a;--brand-blue-light:#14b8a6;
+  --shadow-brand:0 10px 30px rgba(22,163,74,.24)}
+html[data-ahp-tool="Bestseller-stockXpert"]{--navy:#13295c;--blue:#16a34a;--sky:#86efac}
+html[data-ahp-tool="Bestseller-stockXpert"][data-theme="dark"]{--navy:#f1f2f8;--blue:#4ade80;--sky:#bbf7d0}
+
+/* ---- Audit (violet / fuchsia) ---- */
+html[data-ahp-tool="supervision-audit"]{
+  --blue-900:#2e1065;--blue-700:#5b21b6;--blue-600:#6d28d9;--blue-500:#7c3aed;--blue-300:#c4b5fd;--blue-100:#f3e8ff;
+  --orange-600:#c026d3;--orange-500:#d946ef;--orange-400:#e879f9;--orange-100:#fae8ff}
+html[data-ahp-tool="supervision-audit"][data-theme="dark"]{--blue-100:#25183f;--orange-100:#33143a}
+html[data-ahp-tool="Scan-Analytics"]{
+  --burgundy-900:#2e1065;--burgundy-800:#4c1d95;--burgundy-700:#5b21b6;--burgundy-600:#6d28d9;--burgundy-500:#7c3aed;--burgundy-050:#f3e8ff}
+html[data-ahp-tool="Scan-Analytics"]:not([data-theme="light"]){--burgundy-050:#2a1846;--burgundy-500:#c4b5fd;--burgundy-600:#a78bfa;--burgundy-700:#8b5cf6}
+
+/* ---- GST (cyan / emerald) ---- */
+html[data-ahp-tool="gst-CGST_SGST_IGST"],html[data-ahp-tool="gst-only"]{
+  --pts-blue-dark:#0e7490;--pts-blue:#0891b2;--pts-blue-light:#22d3ee;--pts-orange:#10b981;--pts-orange-dark:#059669}
+
+/* ---- Finance (orange / rose) ---- */
+html[data-ahp-tool="invoice-receivable"]{--primary:#c2410c;--primary-dark:#9a3412;--secondary:#f59e0b;--accent:#e11d48;--info-bg:#fff4e8}
+
+/* ---- Operations (orange / yellow) ---- */
+html[data-ahp-tool="travel-planner"]{
+  --pts-blue-deep:#13295c;--pts-blue:#ea580c;--pts-blue-bright:#f97316;--pts-blue-pale:#fff1e6;
+  --pts-orange:#eab308;--pts-orange-deep:#ca8a04;--pts-orange-pale:#fef9c3;--navy:#13295c}
+html[data-ahp-tool="travel-planner"][data-theme="dark"]{--pts-blue-pale:#3a1d0c;--pts-orange-pale:#3a300c}
+
+/* ---- Utilities (indigo / violet) ---- */
+html[data-ahp-tool="qr-barcode-studio"]{--accent:#4f46e5;--accent-ink:#ffffff;--accent-soft:#e0e7ff}
+html[data-ahp-tool="qr-barcode-studio"][data-theme="dark"]{--accent:#818cf8;--accent-ink:#0b1020;--accent-soft:#1e1b4b}
+
+/* ---- Reporting / Analytics: frame only, report colours stay client-configurable ---- */
+html[data-ahp-tool="Proteam-reports-IQ"]{--navy:#13295c;--navy-soft:#1d3a7a}
+html[data-ahp-tool="Retail_IQ-Audit_Intelligence"]{--ri-primary:#13295c;--ri-primary-dark:#0b1636}
+
+/* ---- layout: fixed sidebars sit below the credit strip ---- */
+html[data-ahp-tool="travel-planner"] .sidebar{top:var(--ahp-strip,0px)}

@@ -32,7 +32,7 @@ function isNew(t) { return t.badge === "new" || (t.badge === "" && Date.now() - 
 function badge(t) { var b = t.badge; return b ? '<span class="bdg ' + b + '">' + b + "</span>" : ""; }
 function card(t, big) {
   var f = favs.indexOf(t.id) > -1, soon = t.status !== "active";
-  return '<article class="card' + (big ? " big" : "") + '" data-id="' + t.id + '">' +
+  return '<article class="card c-' + t.category + (big ? " big" : "") + '" data-id="' + t.id + '">' +
     '<a class="stretch" href="' + t.url + '" data-launch="' + t.id + '" aria-label="Launch ' + esc(t.name) + '"></a>' +
     '<div class="ct"><div class="ico">' + icon(t.icon) + '</div><div><h3>' + esc(t.name) + '</h3></div>' +
     '<div class="acts"><button class="mini' + (f ? " on" : "") + '" data-fav="' + t.id + '" aria-pressed="' + f + '" aria-label="Favourite ' + esc(t.name) + '" title="Favourite">' + icon("star") + '</button>' +
@@ -41,7 +41,7 @@ function card(t, big) {
     '<div class="meta"><span class="pill">' + esc(catName(t.category)) + '</span><span>v' + esc(t.version) + '</span><span class="st' + (soon ? " soon" : "") + '">' + (soon ? "Coming soon" : "Live") + "</span>" + badge(t) + "</div>" +
     '<span class="launch">Launch Tool ' + icon("arrow") + "</span></article>";
 }
-function mini(t, sub) { return '<a class="mini-card" href="' + t.url + '" data-launch="' + t.id + '"><div class="ico">' + icon(t.icon) + '</div><div><b>' + esc(t.name) + "</b><small>" + sub + "</small></div></a>"; }
+function mini(t, sub) { return '<a class="mini-card c-' + t.category + '" href="' + t.url + '" data-launch="' + t.id + '"><div class="ico">' + icon(t.icon) + '</div><div><b>' + esc(t.name) + "</b><small>" + sub + "</small></div></a>"; }
 
 /* ---- filters ---- */
 var cur = "all", favOnly = false;
@@ -53,8 +53,8 @@ function renderAll() {
   $("#allSub").textContent = (favOnly ? "Your favourites" : cur === "all" ? "Every tool on the platform" : catName(cur)) + " · " + list.length + (list.length === 1 ? " tool" : " tools");
 }
 function renderCats() {
-  var h = '<button class="chip" data-cat="all" aria-pressed="' + (cur === "all") + '">' + icon("grid") + "All Tools <em>" + tools.length + "</em></button>";
-  cats.forEach(function (c) { var n = tools.filter(function (t) { return t.category === c; }).length; h += '<button class="chip" data-cat="' + c + '" aria-pressed="' + (cur === c) + '">' + icon(R.categories[c].icon) + esc(catName(c)) + " <em>" + n + "</em></button>"; });
+  var h = '<button class="chip c-all" data-cat="all" aria-pressed="' + (cur === "all") + '">' + icon("grid") + "All Tools <em>" + tools.length + "</em></button>";
+  cats.forEach(function (c) { var n = tools.filter(function (t) { return t.category === c; }).length; h += '<button class="chip c-' + c + '" data-cat="' + c + '" aria-pressed="' + (cur === c) + '">' + icon(R.categories[c].icon) + esc(catName(c)) + " <em>" + n + "</em></button>"; });
   $("#catBar").innerHTML = h;
 }
 
@@ -71,7 +71,7 @@ function renderStatic() {
   var s = [[tools.length + "+", "Tools"], [cats.length, "Categories"], ["100%", "Free"], ["24/7", "Available"]];
   $("#stats").innerHTML = s.map(function (x) { return '<div class="stat"><b>' + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("");
   var INT = [["📦", "Verify Inventory", "Perform barcode-level stock verification", "inventory-verification"], ["📊", "Analyse Audit Data", "Turn Excel data into actionable insights", "retailiq"], ["📑", "Create Reports", "Generate professional audit reports", "reportiq"], ["🧾", "Calculate GST", "Calculate CGST, SGST and IGST", "gst-breakup"], ["💰", "Analyse Finance", "Calculate receivables and profitability", "invoice-receivable"], ["🏷", "Generate QR / Barcodes", "Create operational labels and codes", "qr-barcode-studio"], ["🛣", "Plan Travel", "Plan field audit travel efficiently", "travel-planner"]];
-  $("#intents").innerHTML = INT.filter(function (x) { return byId(x[3]); }).map(function (x) { var t = byId(x[3]); return '<a class="intent" href="' + t.url + '" data-launch="' + t.id + '"><span class="e" aria-hidden="true">' + x[0] + "</span><b>" + x[1] + "</b><span>" + x[2] + "</span></a>"; }).join("");
+  $("#intents").innerHTML = INT.filter(function (x) { return byId(x[3]); }).map(function (x) { var t = byId(x[3]); return '<a class="intent c-' + t.category + '" href="' + t.url + '" data-launch="' + t.id + '"><span class="e" aria-hidden="true">' + x[0] + "</span><b>" + x[1] + "</b><span>" + x[2] + "</span></a>"; }).join("");
   var LBL = { prepare: "Prepare", scan: "Scan & Verify", analyze: "Analyze", reconcile: "Reconcile", report: "Report", decide: "Decide" };
   $("#flow").innerHTML = R.stages.map(function (st, i) {
     var ts = tools.filter(function (t) { return (t.stages || []).indexOf(st) > -1; });
@@ -113,7 +113,7 @@ function drawPalette() {
   var q = $("#pq").value.trim().toLowerCase();
   results = q ? tools.map(function (t) { return { t: t, s: score(t, q) }; }).filter(function (x) { return x.s; }).sort(function (a, b) { return b.s - a.s || b.t.popularity - a.t.popularity; }).map(function (x) { return x.t; }) : tools.slice().sort(function (a, b) { return b.popularity - a.popularity; });
   sel = 0;
-  $("#plist").innerHTML = results.length ? results.map(function (t, i) { return '<button class="pi" role="option" id="po' + i + '" aria-selected="' + (i === 0) + '" data-i="' + i + '"><div class="ico">' + icon(t.icon) + "</div><div><b>" + esc(t.name) + "</b><small>" + esc(t.description) + '</small></div><span class="cat">' + esc(catName(t.category)) + "</span></button>"; }).join("") : '<div class="empty" style="border:0">No tools found for "' + esc(q) + '"</div>';
+  $("#plist").innerHTML = results.length ? results.map(function (t, i) { return '<button class="pi c-' + t.category + '" role="option" id="po' + i + '" aria-selected="' + (i === 0) + '" data-i="' + i + '"><div class="ico">' + icon(t.icon) + "</div><div><b>" + esc(t.name) + "</b><small>" + esc(t.description) + '</small></div><span class="cat">' + esc(catName(t.category)) + "</span></button>"; }).join("") : '<div class="empty" style="border:0">No tools found for "' + esc(q) + '"</div>';
 }
 function move(d) { if (!results.length) return; sel = (sel + d + results.length) % results.length; $$(".pi").forEach(function (p, i) { p.setAttribute("aria-selected", i === sel); if (i === sel) { p.scrollIntoView({ block: "nearest" }); $("#pq").setAttribute("aria-activedescendant", p.id); } }); }
 function launch(t) { track(t.id); location.href = t.url; }
@@ -128,6 +128,7 @@ function quick(id) {
   $("#qvBody").innerHTML = '<div class="meta" style="margin-bottom:8px"><span class="pill">' + esc(catName(t.category)) + "</span><span>v" + esc(t.version) + "</span><span>" + esc(t.code) + "</span>" + badge(t) + '</div><h3 id="qvTitle">' + esc(t.name) + '</h3><p style="color:var(--muted)">' + esc(t.description) + "</p>" +
     (t.capabilities.length ? "<h5>Capabilities</h5><ul>" + li(t.capabilities) + "</ul>" : "") + (t.bestFor.length ? "<h5>Best used for</h5><ul>" + li(t.bestFor) + "</ul>" : "") +
     '<div style="display:flex;gap:10px;margin-top:18px"><a class="btn pri" href="' + t.url + '" data-launch="' + t.id + '">Launch Tool ' + icon("arrow", "go") + '</a><button class="btn" data-close>Close</button></div>';
+  $("#qvBody").className = "dlg qv c-" + t.category;
   openOv($("#quick")); $("#qvBody .btn").focus();
 }
 document.addEventListener("keydown", function (e) {
