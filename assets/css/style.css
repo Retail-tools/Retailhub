@@ -667,6 +667,8 @@ footer{ background:var(--primary-dark); color:#C7D2E0; margin-top:70px; position
     margin-top:22px;
 }
 .about-meta-row .chip{ font-family:var(--font-mono); font-size:12px; }
+.about-meta-row a.chip-link{ color:inherit; text-decoration:none; cursor:pointer; transition:transform .15s ease, border-color .15s ease; }
+.about-meta-row a.chip-link:hover{ transform:translateY(-1px); border-color:#0A66C2; color:#0A66C2; }
 
 /* Section framing shared by About's blocks */
 .about-section{ padding:36px 0; }
