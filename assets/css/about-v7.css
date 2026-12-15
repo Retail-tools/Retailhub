@@ -98,3 +98,23 @@ body{background:var(--bg)}
 footer{background:#0b1636}footer:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--rainbow)}
 .footer-brand img{background:#fff;border-radius:12px;padding:4px;height:44px}
 .footer-col h4{color:#4ade80}.footer-col a:hover{color:#4ade80}
+
+/* ======================= v7.1 "More colour" ======================= */
+.about-hero{background:linear-gradient(120deg,#13295c 0%,#1e3a8a 30%,#6d28d9 62%,#db2777 85%,#f59e0b 115%);color:#fff;padding:80px 0 66px}
+.about-hero::before{-webkit-mask-image:none;mask-image:none;height:100%;top:0;filter:none;opacity:.9;
+  background:radial-gradient(30% 50% at 12% 20%,rgba(34,197,94,.45),transparent 70%),radial-gradient(26% 46% at 88% 85%,rgba(6,182,212,.4),transparent 70%)}
+.about-hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(60% 70% at 50% 40%,#000,transparent);mask-image:radial-gradient(60% 70% at 50% 40%,#000,transparent)}
+.about-hero h1,[data-theme="dark"] .about-hero h1{color:#fff}
+.about-hero .lede{color:rgba(255,255,255,.88)}.about-hero .lede strong{color:#fff}
+.about-hero .role{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.avatar-ring{box-shadow:0 0 0 5px rgba(255,255,255,.15),0 24px 44px -18px rgba(0,0,0,.6)}
+.about-meta-row .chip,[data-theme="dark"] .about-meta-row .chip{color:#fff!important;border-color:rgba(255,255,255,.35)!important;background:rgba(255,255,255,.14)!important;backdrop-filter:blur(6px)}
+.about-meta-row a.chip-link{background:#0a66c2!important;border-color:#0a66c2!important}
+
+/* sections sit on soft colour bands */
+.wrap>.about-section{margin:18px 0;padding:34px 30px;border-radius:26px;background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 9%,var(--surface)),color-mix(in srgb,var(--c2) 7%,var(--surface)))}
+[data-theme="dark"] .wrap>.about-section{background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 16%,var(--surface)),color-mix(in srgb,var(--c2) 10%,var(--surface)))}
+.skill-card,.contact-card,.role-card{background:var(--surface)}
+.role-card-head span{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+@media(max-width:600px){.wrap>.about-section{padding:24px 16px;border-radius:20px}}

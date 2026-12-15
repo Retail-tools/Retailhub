@@ -53,8 +53,9 @@ function renderAll() {
   $("#allSub").textContent = (favOnly ? "Your favourites" : cur === "all" ? "Every tool on the platform" : catName(cur)) + " · " + list.length + (list.length === 1 ? " tool" : " tools");
 }
 function renderCats() {
-  var h = '<button class="chip c-all" data-cat="all" aria-pressed="' + (cur === "all") + '">' + icon("grid") + "All Tools <em>" + tools.length + "</em></button>";
-  cats.forEach(function (c) { var n = tools.filter(function (t) { return t.category === c; }).length; h += '<button class="chip c-' + c + '" data-cat="' + c + '" aria-pressed="' + (cur === c) + '">' + icon(R.categories[c].icon) + esc(catName(c)) + " <em>" + n + "</em></button>"; });
+  function tile(c, name, ic, n) { return '<button class="cat-tile c-' + c + '" data-cat="' + c + '" aria-pressed="' + (cur === c) + '"><span class="ct-ico">' + icon(ic) + '</span><span class="ct-tx"><b>' + esc(name) + '</b><em>' + n + (n === 1 ? " tool" : " tools") + "</em></span></button>"; }
+  var h = tile("all", "All Tools", "grid", tools.length);
+  cats.forEach(function (c) { h += tile(c, catName(c), R.categories[c].icon, tools.filter(function (t) { return t.category === c; }).length); });
   $("#catBar").innerHTML = h;
 }
 

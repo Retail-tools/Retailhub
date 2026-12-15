@@ -237,3 +237,61 @@ h1{font-size:36px}.cta .btn{flex:1;justify-content:center}.stats{grid-template-c
 [data-theme=dark] .nav .brand img{background:#fff;border-radius:11px;padding:3px}
 .about h2{line-height:1.15!important;color:var(--navy)}[data-theme=dark] .about h2{color:var(--text)}
 @media(max-width:560px){.intents{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.intent{padding:16px}.intent .e{width:42px;height:42px;font-size:21px}.intent b{font-size:14.5px}.intent span{font-size:12.5px}.intent:after{display:none}}
+
+/* ======================= v7.1 "More colour" ======================= */
+/* hero: richer colour wash */
+.hero:before{background:radial-gradient(40% 46% at 10% 16%,rgba(34,197,94,.38),transparent 70%),radial-gradient(36% 44% at 90% 6%,rgba(59,130,246,.36),transparent 70%),
+ radial-gradient(32% 40% at 74% 80%,rgba(236,72,153,.28),transparent 70%),radial-gradient(30% 34% at 32% 94%,rgba(245,158,11,.28),transparent 70%),radial-gradient(28% 34% at 52% 38%,rgba(139,92,246,.22),transparent 70%)}
+[data-theme=dark] .hero:before{opacity:.75}
+.cta .btn:not(.pri){border:2px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,#3b82f6,#8b5cf6,#ec4899) border-box}
+.cta .btn:not(.pri):hover{color:#7c3aed}
+.searchbox{border:2px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,#22c55e,#06b6d4,#3b82f6,#8b5cf6,#ec4899) border-box}
+
+/* section colour bands */
+section.alt{background:linear-gradient(135deg,#ecfdf5 0%,#ecfeff 45%,#eff6ff 100%)}
+[data-theme=dark] section.alt{background:linear-gradient(135deg,#0c1f24 0%,#0d1a33 100%)}
+#workflow{background:linear-gradient(135deg,#fdf4ff 0%,#fff1f2 50%,#fff7ed 100%)}[data-theme=dark] #workflow{background:linear-gradient(135deg,#1c1033,#241326 55%,#24160d)}
+#about{background:linear-gradient(135deg,#eef2ff 0%,#f5f3ff 50%,#ecfeff 100%)}[data-theme=dark] #about{background:linear-gradient(135deg,#111a3d,#1a1440)}
+
+/* "what do you need" tiles: fully filled with the category gradient */
+.intent{border:0;color:#fff;background:linear-gradient(140deg,var(--c1),var(--c2));box-shadow:0 14px 28px -16px var(--c1)}
+.intent:before{display:none}.intent span{color:rgba(255,255,255,.9)}
+.intent .e{background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.intent:after{color:#fff}.intent:hover{box-shadow:0 22px 40px -18px var(--c1);filter:saturate(1.1)}
+[data-theme=dark] .intent{color:#0b1020}[data-theme=dark] .intent span{color:rgba(11,16,32,.78)}[data-theme=dark] .intent:after{color:#0b1020}
+
+/* power tools: dark colourful band */
+#power{position:relative;background:linear-gradient(135deg,#0b1636 0%,#1e1b4b 45%,#3b0764 100%);overflow:hidden;isolation:isolate}
+#power:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(40% 60% at 90% 10%,rgba(236,72,153,.35),transparent 70%),radial-gradient(40% 60% at 5% 90%,rgba(34,197,94,.3),transparent 70%)}
+#power .sh h2{color:#fff}#power .sh p{color:#c7d2fe}
+#power .card{border-color:rgba(255,255,255,.12);box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
+
+/* tool cards: tinted with their category colour */
+.card{background:linear-gradient(160deg,color-mix(in srgb,var(--c1) 7%,var(--surface)),var(--surface) 55%)}
+.card:after{height:6px}
+[data-theme=dark] .card{background:linear-gradient(160deg,color-mix(in srgb,var(--c1) 14%,var(--surface)),var(--surface) 60%)}
+
+/* category tiles (replace the small chips) */
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:28px}
+.cat-tile{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;border:2px solid transparent;text-align:left;
+ background:color-mix(in srgb,var(--c1) 10%,var(--surface));color:var(--text);transition:.2s}
+.cat-tile .ct-ico{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#fff;font-size:18px;background:linear-gradient(135deg,var(--c1),var(--c2));flex:none}
+.cat-tile .ct-tx{display:flex;flex-direction:column;line-height:1.25;min-width:0}.cat-tile b{font-size:14.5px}.cat-tile em{font:600 11.5px var(--mono);font-style:normal;color:var(--muted)}
+.cat-tile:hover{transform:translateY(-3px);border-color:var(--c1);box-shadow:0 12px 24px -14px var(--c1)}
+.cat-tile[aria-pressed=true]{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;box-shadow:0 14px 28px -14px var(--c1)}
+.cat-tile[aria-pressed=true] .ct-ico{background:rgba(255,255,255,.22)}.cat-tile[aria-pressed=true] em{color:rgba(255,255,255,.85)}
+
+/* recently added / used */
+.mini-card{background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 9%,var(--surface)),var(--surface) 70%)}
+
+/* workflow steps as coloured cards */
+.step{padding:0 6px}.step li a{border-color:color-mix(in srgb,var(--sc,#3b82f6) 30%,var(--line));background:color-mix(in srgb,var(--sc,#3b82f6) 8%,var(--surface))}
+.step:nth-child(1){--sc:#16a34a}.step:nth-child(2){--sc:#0891b2}.step:nth-child(3){--sc:#2563eb}.step:nth-child(4){--sc:#7c3aed}.step:nth-child(5){--sc:#db2777}.step:nth-child(6){--sc:#ea580c}
+.step h3{color:var(--sc)}.num{box-shadow:0 0 0 5px rgba(255,255,255,.7),0 10px 20px -8px rgba(15,27,61,.4)}
+
+/* benefits: gradient-filled */
+.benefit{border:0;color:#fff;background:linear-gradient(140deg,var(--c1),var(--c2));box-shadow:0 16px 30px -18px var(--c1)}
+.benefit span{color:rgba(255,255,255,.9)}.benefit .ico{background:rgba(255,255,255,.22);box-shadow:none}
+
+@media(max-width:560px){.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cat-tile{padding:10px;gap:9px}.cat-tile .ct-ico{width:34px;height:34px;font-size:16px}.cat-tile b{font-size:13px}}
+[data-theme=dark] .num{box-shadow:0 0 0 5px rgba(10,15,34,.8),0 10px 20px -8px rgba(0,0,0,.6)}
