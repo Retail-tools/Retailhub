@@ -431,7 +431,7 @@ function renderMasterFileList(){
   masterFileListEl.innerHTML = '';
   selectedMasterFiles.forEach((f,idx)=>{
     const li = document.createElement('li');
-    li.innerHTML = `<span class="fname">🗂️ ${f.name}</span><span class="fsize">${fmtBytes(f.size)}</span>`;
+    li.innerHTML = `<span class="fname">🗂️ ${esc(f.name)}</span><span class="fsize">${fmtBytes(f.size)}</span>`;
     const btn = document.createElement('button');
     btn.textContent = '✕'; btn.title = 'Remove';
     btn.addEventListener('click', ()=>removeMasterFile(idx));
@@ -474,7 +474,7 @@ function renderGCFileList(){
   gcFileListEl.innerHTML = '';
   selectedGCFiles.forEach((f,idx)=>{
     const li = document.createElement('li');
-    li.innerHTML = `<span class="fname">🧮 ${f.name}</span><span class="fsize">${fmtBytes(f.size)}</span>`;
+    li.innerHTML = `<span class="fname">🧮 ${esc(f.name)}</span><span class="fsize">${fmtBytes(f.size)}</span>`;
     const btn = document.createElement('button');
     btn.textContent = '✕'; btn.title = 'Remove';
     btn.addEventListener('click', ()=>removeGCFile(idx));
@@ -583,7 +583,7 @@ function renderZoneFileSummary(zone){
     zone.files.forEach((f,idx)=>{
       const row = document.createElement('div');
       row.className = 'zfl-row';
-      row.innerHTML = `<span class="zfl-name">📄 ${f.name}</span><span class="zfl-size">${fmtBytes(f.size)}</span>`;
+      row.innerHTML = `<span class="zfl-name">📄 ${esc(f.name)}</span><span class="zfl-size">${fmtBytes(f.size)}</span>`;
       const rmBtn = document.createElement('button');
       rmBtn.type = 'button'; rmBtn.textContent = '✕';
       rmBtn.addEventListener('click', ()=>removeFileFromZone(zone, idx));

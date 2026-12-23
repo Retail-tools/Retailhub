@@ -42,3 +42,310 @@ html[data-ahp-tool="Retail_IQ-Audit_Intelligence"]{--ri-primary:#13295c;--ri-pri
 
 /* ---- layout: fixed sidebars sit below the credit strip ---- */
 html[data-ahp-tool="travel-planner"] .sidebar{top:var(--ahp-strip,0px)}
+
+/* ---- shared look for every tool (v8): same typography, focus and selection as the portal.
+        Colours, layouts and exports are untouched. --ahp-a / --ahp-b are set by hub-shell.js (the tool's category colours). ---- */
+html[data-ahp-tool] body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html[data-ahp-tool] body,html[data-ahp-tool] button{font-family:"Inter","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+html[data-ahp-tool] h1,html[data-ahp-tool] h2,html[data-ahp-tool] h3{font-family:"Plus Jakarta Sans","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:-.012em}
+html[data-ahp-tool] :is(button,a,summary,[role="button"],[role="tab"],[tabindex="0"]):focus-visible{outline:3px solid color-mix(in srgb,var(--ahp-a,#f97316) 55%,transparent);outline-offset:2px;border-radius:8px}
+html[data-ahp-tool] ::selection{background:color-mix(in srgb,var(--ahp-a,#f97316) 30%,transparent)}
+html[data-ahp-tool]{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ahp-a,#64748b) 55%,#94a3b8) transparent}
+
+/* =====================================================================
+   PER-TOOL SKINS (v8). CSS only: each tool's own JavaScript, fields and exports are untouched.
+   They use the tool's own colour variables, so each tool's light and dark mode keep working.
+   ===================================================================== */
+
+/* ---- GST calculators (gst-CGST_SGST_IGST, gst-only) ---- */
+html[data-ahp-tool^="gst-"] body{
+  background:
+    radial-gradient(900px 420px at 92% -120px,color-mix(in srgb,var(--pts-orange) 16%,transparent),transparent 70%),
+    radial-gradient(800px 380px at -8% 80px,color-mix(in srgb,var(--pts-blue) 16%,transparent),transparent 70%),
+    var(--bg)}
+html[data-ahp-tool^="gst-"] body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(color-mix(in srgb,var(--pts-blue-dark) 6%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--pts-blue-dark) 6%,transparent) 1px,transparent 1px);
+  background-size:44px 44px;-webkit-mask-image:linear-gradient(#000,transparent 55%);mask-image:linear-gradient(#000,transparent 55%)}
+html[data-ahp-tool^="gst-"] .wrap{padding-top:22px}
+html[data-ahp-tool^="gst-"] .top{margin:0 0 22px;padding:26px 20px 24px;border:1px solid var(--border);border-radius:22px;
+  background:linear-gradient(180deg,var(--card-bg),color-mix(in srgb,var(--pts-blue) 6%,var(--card-bg)));box-shadow:var(--shadow);position:relative;overflow:hidden}
+html[data-ahp-tool^="gst-"] .top:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--pts-blue),var(--pts-orange))}
+html[data-ahp-tool^="gst-"] .top .logo{width:150px;max-width:50vw;margin-bottom:10px}
+html[data-ahp-tool^="gst-"] .top h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.02em}
+html[data-ahp-tool^="gst-"] .tag{display:inline-block;margin-top:8px;padding:4px 14px;border-radius:99px;font-size:11.5px;letter-spacing:.14em;
+  color:var(--pts-orange-dark);background:color-mix(in srgb,var(--pts-orange) 14%,transparent);border:1px solid color-mix(in srgb,var(--pts-orange) 34%,transparent)}
+html[data-ahp-tool^="gst-"] .theme-toggle{top:16px;right:16px;font-weight:600;font-size:13px;z-index:5}
+html[data-ahp-tool^="gst-"] .theme-toggle:hover{transform:translateY(-1px)}
+html[data-ahp-tool^="gst-"] .card{position:relative;overflow:hidden;border-radius:22px;padding:28px}
+html[data-ahp-tool^="gst-"] .card:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--pts-blue),var(--pts-orange));opacity:.9}
+html[data-ahp-tool^="gst-"] .card h2{font-size:20px;letter-spacing:-.01em;margin-bottom:18px}
+html[data-ahp-tool^="gst-"] .badge{background:linear-gradient(135deg,var(--pts-blue),var(--pts-orange));font-size:11.5px;letter-spacing:.03em;padding:4px 11px}
+html[data-ahp-tool^="gst-"] label{font-size:12px;letter-spacing:.01em}
+html[data-ahp-tool^="gst-"] input[type=number],html[data-ahp-tool^="gst-"] input[type=email],html[data-ahp-tool^="gst-"] select{border-radius:12px;padding:12px 13px;background:var(--bg)}
+html[data-ahp-tool^="gst-"] input:hover,html[data-ahp-tool^="gst-"] select:hover{border-color:color-mix(in srgb,var(--pts-blue) 50%,var(--border))}
+html[data-ahp-tool^="gst-"] input:focus,html[data-ahp-tool^="gst-"] select:focus{border-color:var(--pts-blue);background:var(--card-bg);box-shadow:0 0 0 4px color-mix(in srgb,var(--pts-blue) 22%,transparent)}
+html[data-ahp-tool^="gst-"] .btn{border-radius:12px;padding:12px 22px;letter-spacing:.005em}
+html[data-ahp-tool^="gst-"] .btn:hover:not(:disabled){transform:translateY(-2px)}
+html[data-ahp-tool^="gst-"] .btn-primary{background:linear-gradient(135deg,var(--pts-blue-dark),var(--pts-blue))}
+html[data-ahp-tool^="gst-"] .btn-orange{background:linear-gradient(135deg,var(--pts-orange-dark),var(--pts-orange));box-shadow:0 8px 18px -8px var(--pts-orange)}
+html[data-ahp-tool^="gst-"] .btn-ghost{background:var(--card-bg);border:1.5px solid var(--border)}
+html[data-ahp-tool^="gst-"] .btn-ghost:hover:not(:disabled){border-color:var(--pts-blue)}
+html[data-ahp-tool^="gst-"] .result-box{border-radius:16px;padding:16px 14px;background:var(--bg);transition:transform .15s,border-color .15s,box-shadow .15s}
+html[data-ahp-tool^="gst-"] .result-box:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--pts-blue) 45%,var(--border));box-shadow:var(--shadow)}
+html[data-ahp-tool^="gst-"] .result-box .val{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+html[data-ahp-tool^="gst-"] .result-box.total{background:linear-gradient(135deg,color-mix(in srgb,var(--pts-blue) 12%,var(--card-bg)),color-mix(in srgb,var(--pts-orange) 16%,var(--card-bg)));border-color:color-mix(in srgb,var(--pts-orange) 40%,var(--border))}
+html[data-ahp-tool^="gst-"] .dropzone{border-width:2px;border-radius:18px;padding:38px 20px;background:var(--bg);border-color:color-mix(in srgb,var(--pts-blue) 55%,var(--border))}
+html[data-ahp-tool^="gst-"] .dropzone:hover{background:color-mix(in srgb,var(--pts-blue) 8%,var(--bg));border-color:var(--pts-blue)}
+html[data-ahp-tool^="gst-"] .progress-track{border-radius:99px;overflow:hidden}
+html[data-ahp-tool^="gst-"] .progress-fill{background:linear-gradient(90deg,var(--pts-blue),var(--pts-orange))}
+html[data-ahp-tool^="gst-"] table.preview{border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:14px;overflow:hidden;font-variant-numeric:tabular-nums}
+html[data-ahp-tool^="gst-"] .preview th,html[data-ahp-tool^="gst-"] table.preview td{border:0;border-bottom:1px solid var(--border);padding:9px 12px}
+html[data-ahp-tool^="gst-"] .preview th{background:color-mix(in srgb,var(--pts-blue) 10%,var(--card-bg));color:var(--text);font-size:12px;letter-spacing:.02em}
+html[data-ahp-tool^="gst-"] table.preview tr:nth-child(even) td{background:color-mix(in srgb,var(--pts-blue) 4%,transparent)}
+/* gst-only: sign-in card */
+html[data-ahp-tool="gst-only"] #authGate{position:relative;z-index:1}
+html[data-ahp-tool="gst-only"] .auth-card{border-radius:24px;padding:38px 32px 30px;overflow:hidden}
+html[data-ahp-tool="gst-only"] .auth-card:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--pts-blue),var(--pts-orange))}
+html[data-ahp-tool="gst-only"] .auth-card h2{justify-content:center;font-size:22px}
+html[data-ahp-tool="gst-only"] .logout-btn{border-radius:99px;font-weight:600}
+@media(max-width:640px){html[data-ahp-tool^="gst-"] .card{padding:22px 16px}html[data-ahp-tool^="gst-"] .top{padding:22px 14px 20px}html[data-ahp-tool^="gst-"] .theme-toggle{position:static;margin:0 auto 12px}}
+
+/* ---- Bestseller StockXpert ---- */
+html[data-ahp-tool="Bestseller-stockXpert"] body{
+  background:
+    radial-gradient(900px 420px at 92% -120px,color-mix(in srgb,var(--blue) 15%,transparent),transparent 70%),
+    radial-gradient(800px 380px at -8% 60px,color-mix(in srgb,var(--navy) 8%,transparent),transparent 70%),var(--bg)}
+html[data-ahp-tool="Bestseller-stockXpert"] header.topbar{background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);border-bottom:0;box-shadow:0 1px 0 var(--line)}
+html[data-ahp-tool="Bestseller-stockXpert"] header.topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--ahp-b,#14b8a6))}
+html[data-ahp-tool="Bestseller-stockXpert"] .brandline img{height:40px;padding:4px 8px;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 16px -10px rgba(15,17,21,.35)}
+html[data-ahp-tool="Bestseller-stockXpert"] .brandline b{font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;font-size:19px;letter-spacing:-.02em}
+html[data-ahp-tool="Bestseller-stockXpert"] .utilLinks a{padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600;transition:border-color .15s,transform .15s}
+html[data-ahp-tool="Bestseller-stockXpert"] .utilLinks a:hover{text-decoration:none;border-color:var(--blue);transform:translateY(-1px)}
+html[data-ahp-tool="Bestseller-stockXpert"] .themebtn{padding:6px 14px;box-shadow:0 4px 12px -8px rgba(15,17,21,.4)}
+html[data-ahp-tool="Bestseller-stockXpert"] .stepperBar{background:color-mix(in srgb,var(--card) 60%,var(--bg));border-bottom:1px solid var(--line)}
+html[data-ahp-tool="Bestseller-stockXpert"] .stepper{padding:16px 20px 12px}
+html[data-ahp-tool="Bestseller-stockXpert"] .stepnode .dot{width:30px;height:30px;font-size:13px;font-family:"JetBrains Mono",ui-monospace,monospace;background:var(--card);border:2px solid var(--line);transition:transform .15s,box-shadow .15s}
+html[data-ahp-tool="Bestseller-stockXpert"] .stepnode:not(:disabled):hover .dot{transform:translateY(-2px)}
+html[data-ahp-tool="Bestseller-stockXpert"] .stepnode.active .dot{background:linear-gradient(135deg,var(--blue),var(--ahp-b,#14b8a6));border-color:transparent;box-shadow:0 0 0 5px color-mix(in srgb,var(--blue) 22%,transparent)}
+html[data-ahp-tool="Bestseller-stockXpert"] .stepnode.done .dot{background:var(--ok);border-color:var(--ok)}
+html[data-ahp-tool="Bestseller-stockXpert"] .stepnode .lbl{font-size:12px;font-weight:600;margin-top:6px}
+html[data-ahp-tool="Bestseller-stockXpert"] .stepline{height:3px;border-radius:3px;background:var(--line);margin-bottom:22px}
+html[data-ahp-tool="Bestseller-stockXpert"] .stepline.done{background:linear-gradient(90deg,var(--ok),var(--blue))}
+html[data-ahp-tool="Bestseller-stockXpert"] .backline a{font-weight:600}
+html[data-ahp-tool="Bestseller-stockXpert"] .reviewtabs .pills button{background:var(--card);padding:6px 16px;font-weight:600;transition:border-color .15s}
+html[data-ahp-tool="Bestseller-stockXpert"] .reviewtabs .pills button:hover{border-color:var(--blue)}
+html[data-ahp-tool="Bestseller-stockXpert"] .reviewtabs .pills button.on{background:linear-gradient(135deg,var(--navy),color-mix(in srgb,var(--navy) 70%,var(--blue)));color:var(--bg);border-color:transparent}
+html[data-ahp-tool="Bestseller-stockXpert"] main{padding-top:14px}
+html[data-ahp-tool="Bestseller-stockXpert"] h1{font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;font-size:28px;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}
+html[data-ahp-tool="Bestseller-stockXpert"] h1::before{content:"";width:6px;height:28px;border-radius:4px;background:linear-gradient(180deg,var(--blue),var(--ahp-b,#14b8a6));flex:none}
+html[data-ahp-tool="Bestseller-stockXpert"] .card,html[data-ahp-tool="Bestseller-stockXpert"] .kpi{border-radius:18px;box-shadow:0 1px 2px rgba(15,17,21,.04),0 12px 28px -16px rgba(15,17,21,.22)}
+html[data-ahp-tool="Bestseller-stockXpert"] .card{padding:20px}
+html[data-ahp-tool="Bestseller-stockXpert"] .kpi{transition:transform .15s,border-color .15s}
+html[data-ahp-tool="Bestseller-stockXpert"] .kpi:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+html[data-ahp-tool="Bestseller-stockXpert"] .kpi .v{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:19px}
+html[data-ahp-tool="Bestseller-stockXpert"] label.fl{font-weight:600;font-size:12.5px}
+html[data-ahp-tool="Bestseller-stockXpert"] input,html[data-ahp-tool="Bestseller-stockXpert"] select{border-radius:11px;padding:10px 12px;border-width:1.5px;background:color-mix(in srgb,var(--bg) 55%,var(--card));transition:border-color .15s,box-shadow .15s,background .15s}
+html[data-ahp-tool="Bestseller-stockXpert"] input:hover,html[data-ahp-tool="Bestseller-stockXpert"] select:hover{border-color:color-mix(in srgb,var(--blue) 50%,var(--line))}
+html[data-ahp-tool="Bestseller-stockXpert"] input:focus,html[data-ahp-tool="Bestseller-stockXpert"] select:focus{outline:0;border-color:var(--blue);background:var(--card);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 22%,transparent)}
+html[data-ahp-tool="Bestseller-stockXpert"] button.act{border-radius:12px;padding:11px 22px;background:linear-gradient(135deg,var(--blue),var(--ahp-b,#14b8a6));box-shadow:0 10px 22px -10px var(--blue);transition:transform .15s,box-shadow .15s,filter .15s}
+html[data-ahp-tool="Bestseller-stockXpert"] button.act:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 26px -10px var(--blue)}
+html[data-ahp-tool="Bestseller-stockXpert"] button.act:disabled{background:color-mix(in srgb,var(--mute) 35%,var(--card));box-shadow:none}
+html[data-ahp-tool="Bestseller-stockXpert"] button.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+html[data-ahp-tool="Bestseller-stockXpert"] button.ghost:hover:not(:disabled){border-color:var(--blue);box-shadow:none}
+html[data-ahp-tool="Bestseller-stockXpert"] .upcard{border-radius:18px;background:color-mix(in srgb,var(--bg) 55%,var(--card));border:2px dashed color-mix(in srgb,var(--mute) 40%,var(--line));padding:16px 14px 12px;transition:border-color .15s,background .15s,transform .15s}
+html[data-ahp-tool="Bestseller-stockXpert"] .upcard:hover{border-color:var(--blue);transform:translateY(-2px)}
+html[data-ahp-tool="Bestseller-stockXpert"] .upcard.has{background:color-mix(in srgb,var(--ok) 9%,var(--card));border-color:var(--ok)}
+html[data-ahp-tool="Bestseller-stockXpert"] .upcard.over{background:color-mix(in srgb,var(--blue) 12%,var(--card));border-color:var(--blue)}
+html[data-ahp-tool="Bestseller-stockXpert"] .upcard .ttl{font-size:14.5px}
+html[data-ahp-tool="Bestseller-stockXpert"] .upcard .eyebrow{color:var(--blue)}
+html[data-ahp-tool="Bestseller-stockXpert"] .upcard .eyebrow.opt{color:var(--mute)}
+html[data-ahp-tool="Bestseller-stockXpert"] .scroll{border-radius:16px;box-shadow:0 12px 28px -18px rgba(15,17,21,.3)}
+html[data-ahp-tool="Bestseller-stockXpert"] table{font-variant-numeric:tabular-nums}
+html[data-ahp-tool="Bestseller-stockXpert"] th{background:color-mix(in srgb,var(--blue) 10%,var(--card));color:var(--ink);padding:9px 10px;letter-spacing:.01em}
+html[data-ahp-tool="Bestseller-stockXpert"] td{padding:7px 10px}
+html[data-ahp-tool="Bestseller-stockXpert"] tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--blue) 3.5%,transparent)}
+html[data-ahp-tool="Bestseller-stockXpert"] tbody tr:hover td{background:color-mix(in srgb,var(--blue) 9%,transparent)}
+html[data-ahp-tool="Bestseller-stockXpert"] .flow div{border-radius:14px;background:var(--card)}
+html[data-ahp-tool="Bestseller-stockXpert"] .modalbox{border-radius:20px;box-shadow:0 30px 70px -20px rgba(0,0,0,.5)}
+html[data-ahp-tool="Bestseller-stockXpert"] .note,html[data-ahp-tool="Bestseller-stockXpert"] .err{border-radius:12px}
+html[data-ahp-tool="Bestseller-stockXpert"] footer{text-align:center}
+html[data-ahp-tool="Bestseller-stockXpert"][data-theme="dark"] #wm{display:none}
+
+/* ---- QR & Barcode Studio (re-maps its design tokens to the hub look; layout and exports untouched) ---- */
+html[data-ahp-tool="qr-barcode-studio"]{
+  --paper:#f6f7fc;--paper-raised:#ffffff;--ink:#0f1b3d;--ink-soft:#5a6788;--line:#e3e7f2;--line-strong:#cfd6ea;
+  --radius-s:10px;--radius-m:16px;--font-ui:"Inter","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --shadow-ticket:0 1px 2px rgba(15,27,61,.05),0 12px 28px -16px rgba(15,27,61,.22)}
+html[data-ahp-tool="qr-barcode-studio"] body[data-theme="dark"]{
+  --paper:#0a0f22;--paper-raised:#131c3a;--ink:#eef2ff;--ink-soft:#9aa7cc;--line:#243058;--line-strong:#2e3c6b;
+  --accent:#818cf8;--accent-ink:#0b1020;--accent-soft:#1e1b4b;--shadow-ticket:0 1px 2px rgba(0,0,0,.4),0 14px 30px -16px rgba(0,0,0,.7)}
+html[data-ahp-tool="qr-barcode-studio"] body{
+  background:radial-gradient(900px 420px at 92% -120px,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),
+             radial-gradient(800px 380px at -8% 80px,color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%),var(--paper)}
+html[data-ahp-tool="qr-barcode-studio"] .topbar{position:relative;background:color-mix(in srgb,var(--paper-raised) 80%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid var(--line)}
+html[data-ahp-tool="qr-barcode-studio"] .topbar:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--accent),#8b5cf6)}
+html[data-ahp-tool="qr-barcode-studio"] .topbar__mark{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:#fff;background:linear-gradient(135deg,var(--accent),#8b5cf6);box-shadow:0 10px 22px -10px var(--accent)}
+html[data-ahp-tool="qr-barcode-studio"] .topbar__mark svg{width:24px;height:24px}
+html[data-ahp-tool="qr-barcode-studio"] .topbar__title{font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;font-size:1.45rem;letter-spacing:-.025em}
+html[data-ahp-tool="qr-barcode-studio"] .iconbtn{border-radius:99px;background:var(--paper-raised);padding:8px 14px;box-shadow:var(--shadow-ticket)}
+html[data-ahp-tool="qr-barcode-studio"] .iconbtn:hover{border-color:var(--accent)}
+html[data-ahp-tool="qr-barcode-studio"] .viewtabs{background:color-mix(in srgb,var(--paper-raised) 55%,transparent)}
+html[data-ahp-tool="qr-barcode-studio"] .viewtabs__btn{padding:14px 16px}
+html[data-ahp-tool="qr-barcode-studio"] .viewtabs__btn.is-active{color:var(--accent);border-bottom-width:3px}
+html[data-ahp-tool="qr-barcode-studio"] .quickcard{border-radius:16px;padding:14px 12px;box-shadow:var(--shadow-ticket);transition:transform .15s,border-color .15s,box-shadow .15s}
+html[data-ahp-tool="qr-barcode-studio"] .quickcard:hover{transform:translateY(-3px);border-color:var(--accent)}
+html[data-ahp-tool="qr-barcode-studio"] .quickcard__ic{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--accent-soft);font-size:1.05rem}
+html[data-ahp-tool="qr-barcode-studio"] .panel{border-radius:20px;padding:20px 20px 22px;box-shadow:var(--shadow-ticket)}
+html[data-ahp-tool="qr-barcode-studio"] .panel__title{font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;font-size:.98rem;letter-spacing:-.01em}
+html[data-ahp-tool="qr-barcode-studio"] .badge{background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;padding:3px 10px}
+html[data-ahp-tool="qr-barcode-studio"] .segment{border-radius:12px;background:var(--paper);padding:3px;gap:3px;border-color:var(--line)}
+html[data-ahp-tool="qr-barcode-studio"] .segment__btn{border-right:0;border-radius:9px}
+html[data-ahp-tool="qr-barcode-studio"] .segment__btn.is-active{background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;box-shadow:0 8px 16px -8px var(--accent)}
+html[data-ahp-tool="qr-barcode-studio"] .field__label{font-size:.74rem}
+html[data-ahp-tool="qr-barcode-studio"] input:not([type="range"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),html[data-ahp-tool="qr-barcode-studio"] select,html[data-ahp-tool="qr-barcode-studio"] textarea{border-width:1.5px;transition:border-color .15s,box-shadow .15s,background .15s}
+html[data-ahp-tool="qr-barcode-studio"] input:focus,html[data-ahp-tool="qr-barcode-studio"] select:focus,html[data-ahp-tool="qr-barcode-studio"] textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+html[data-ahp-tool="qr-barcode-studio"] .btn{border-radius:12px;font-weight:700;transition:transform .15s,box-shadow .15s,border-color .15s}
+html[data-ahp-tool="qr-barcode-studio"] .btn:hover:not(:disabled){transform:translateY(-1px)}
+html[data-ahp-tool="qr-barcode-studio"] .btn--primary{background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;border-color:transparent;box-shadow:0 10px 22px -10px var(--accent)}
+html[data-ahp-tool="qr-barcode-studio"] .alertbox{border-radius:12px}
+
+/* ---- Invoice Receivable Calculator ---- */
+html[data-ahp-tool="invoice-receivable"]{
+  --bg:#f6f7fc;--text:#0f1b3d;--text-muted:#5a6788;--border:#e3e7f2;--border-soft:#eef1f9;
+  --radius-sm:12px;--radius:20px;--radius-lg:26px;--font:"Inter","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --shadow:0 1px 2px rgba(15,27,61,.05),0 14px 30px -18px rgba(15,27,61,.25)}
+html[data-ahp-tool="invoice-receivable"] body{
+  background:radial-gradient(900px 420px at 92% -120px,color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%),
+             radial-gradient(800px 380px at -8% 80px,color-mix(in srgb,var(--primary) 12%,transparent),transparent 70%),var(--bg)}
+html[data-ahp-tool="invoice-receivable"] header.app-header{position:sticky;background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px)}
+html[data-ahp-tool="invoice-receivable"] header.app-header:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+html[data-ahp-tool="invoice-receivable"] .app-header h1{font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;letter-spacing:-.02em}
+html[data-ahp-tool="invoice-receivable"] .header-clock .time{font-family:var(--mono);font-variant-numeric:tabular-nums}
+html[data-ahp-tool="invoice-receivable"] .card{overflow:hidden}
+html[data-ahp-tool="invoice-receivable"] .card-header{background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 5%,var(--card)),var(--card))}
+html[data-ahp-tool="invoice-receivable"] .btn{border-radius:12px;transition:transform .15s,box-shadow .15s,filter .15s}
+html[data-ahp-tool="invoice-receivable"] .btn:hover:not(:disabled){transform:translateY(-2px)}
+html[data-ahp-tool="invoice-receivable"] .btn-primary{background:linear-gradient(135deg,var(--primary),var(--accent));box-shadow:0 10px 22px -10px var(--primary)}
+html[data-ahp-tool="invoice-receivable"] input[type="text"],html[data-ahp-tool="invoice-receivable"] input[type="number"],html[data-ahp-tool="invoice-receivable"] select{border-radius:12px;background:color-mix(in srgb,var(--bg) 60%,#fff)}
+html[data-ahp-tool="invoice-receivable"] input:focus,html[data-ahp-tool="invoice-receivable"] select:focus{outline:0;border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 20%,transparent)}
+html[data-ahp-tool="invoice-receivable"] .mode-btn{border-radius:10px}
+html[data-ahp-tool="invoice-receivable"] .meta-tile{border-radius:14px}
+html[data-ahp-tool="invoice-receivable"] .breakdown-row .val,html[data-ahp-tool="invoice-receivable"] .meta-tile .v{font-variant-numeric:tabular-nums}
+
+/* ---- Supervision Audit Tool ---- */
+html[data-ahp-tool="supervision-audit"]{--radius:22px;--radius-sm:14px;--font-display:"Plus Jakarta Sans","Poppins",sans-serif;--font-body:"Inter",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace}
+html[data-ahp-tool="supervision-audit"] body{
+  background:radial-gradient(900px 420px at 92% -120px,color-mix(in srgb,var(--orange-500) 16%,transparent),transparent 70%),
+             radial-gradient(800px 380px at -8% 80px,color-mix(in srgb,var(--blue-500) 14%,transparent),transparent 70%),var(--bg)}
+html[data-ahp-tool="supervision-audit"] header.top{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--border);background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--shadow)}
+html[data-ahp-tool="supervision-audit"] header.top:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--blue-600),var(--orange-500))}
+html[data-ahp-tool="supervision-audit"] .tool-name{font-family:var(--font-display);font-weight:700;letter-spacing:-.01em}
+html[data-ahp-tool="supervision-audit"] .card{position:relative;overflow:hidden}
+html[data-ahp-tool="supervision-audit"] .card:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--blue-600),var(--orange-500));opacity:.85}
+html[data-ahp-tool="supervision-audit"] .btn:hover:not(:disabled){transform:translateY(-2px)}
+html[data-ahp-tool="supervision-audit"] input:focus,html[data-ahp-tool="supervision-audit"] select:focus,html[data-ahp-tool="supervision-audit"] textarea:focus{outline:0;border-color:var(--blue-500);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue-500) 22%,transparent)}
+html[data-ahp-tool="supervision-audit"] .dropzone{border-radius:18px}
+html[data-ahp-tool="supervision-audit"] .dropzone:hover{border-color:var(--blue-500);background:color-mix(in srgb,var(--blue-500) 10%,var(--blue-100))}
+html[data-ahp-tool="supervision-audit"] .table-scroll{border-radius:16px;box-shadow:0 12px 26px -18px rgba(0,0,0,.35)}
+html[data-ahp-tool="supervision-audit"] table.data{font-variant-numeric:tabular-nums}
+html[data-ahp-tool="supervision-audit"] table.data tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--blue-500) 4%,transparent)}
+html[data-ahp-tool="supervision-audit"] table.data tbody tr:hover td{background:color-mix(in srgb,var(--blue-500) 10%,transparent)}
+
+/* ---- Profitability Analysis (analytics: blue / cyan) ---- */
+html[data-ahp-tool="profitability-analysis"] .header{position:relative;overflow:hidden;border-radius:22px}
+html[data-ahp-tool="profitability-analysis"] .header:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#2563eb,#06b6d4)}
+html[data-ahp-tool="profitability-analysis"] .header-title{background:linear-gradient(90deg,#1d4ed8,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em}
+html[data-ahp-tool="profitability-analysis"] body.dark-mode .header-title{background:linear-gradient(90deg,#93c5fd,#67e8f9);-webkit-background-clip:text;background-clip:text}
+html[data-ahp-tool="profitability-analysis"] .toggle-btn,html[data-ahp-tool="profitability-analysis"] .upload-btn{background:linear-gradient(135deg,#2563eb,#06b6d4);box-shadow:0 8px 18px -8px #2563eb}
+html[data-ahp-tool="profitability-analysis"] .progress-fill{background:linear-gradient(90deg,#2563eb,#06b6d4)}
+html[data-ahp-tool="profitability-analysis"] .panel,html[data-ahp-tool="profitability-analysis"] .chart-container{border-radius:22px}
+html[data-ahp-tool="profitability-analysis"] .kpi-card{transition:transform .15s,box-shadow .15s}
+html[data-ahp-tool="profitability-analysis"] .kpi-card:hover{transform:translateY(-3px)}
+html[data-ahp-tool="profitability-analysis"] .kpi-value{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+html[data-ahp-tool="profitability-analysis"] .filter-input:focus{outline:0;box-shadow:0 0 0 4px rgba(37,99,235,.2)}
+
+/* ---- Scan Analytics (audit: violet / fuchsia). Light tokens only in light mode, so the tool's own dark mode keeps working. ---- */
+html[data-ahp-tool="Scan-Analytics"]{--sans:"Inter","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:"Plus Jakarta Sans","Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--radius:12px;--radius-lg:18px}
+@media (prefers-color-scheme:light){html[data-ahp-tool="Scan-Analytics"]:not([data-theme="dark"]){--canvas:#f6f7fc;--sunk:#f3f5fb;--line:#e3e7f2;--line-2:#cfd6ea;--ink:#0f1b3d;--ink-2:#34426a;--ink-3:#5a6788;--ink-4:#8794b4}}
+html[data-ahp-tool="Scan-Analytics"][data-theme="light"]{--canvas:#f6f7fc;--sunk:#f3f5fb;--line:#e3e7f2;--line-2:#cfd6ea;--ink:#0f1b3d;--ink-2:#34426a;--ink-3:#5a6788;--ink-4:#8794b4}
+html[data-ahp-tool="Scan-Analytics"] body{
+  background:radial-gradient(900px 420px at 92% -120px,color-mix(in srgb,var(--burgundy-500) 14%,transparent),transparent 70%),
+             radial-gradient(800px 380px at 20% 100%,color-mix(in srgb,var(--burgundy-600) 8%,transparent),transparent 70%),var(--canvas);background-attachment:fixed}
+html[data-ahp-tool="Scan-Analytics"] .sidebar{box-shadow:0 0 40px -28px rgba(15,27,61,.5)}
+html[data-ahp-tool="Scan-Analytics"] .prod{letter-spacing:-.02em;font-size:19px;font-weight:800}
+html[data-ahp-tool="Scan-Analytics"] .nav button{border-radius:11px;padding:9px 11px;transition:background .15s,color .15s,transform .15s}
+html[data-ahp-tool="Scan-Analytics"] .nav button:hover{transform:translateX(2px)}
+html[data-ahp-tool="Scan-Analytics"] .nav button.active{background:linear-gradient(135deg,var(--burgundy-600),var(--burgundy-500));color:#fff;box-shadow:0 10px 20px -10px var(--burgundy-600)}
+html[data-ahp-tool="Scan-Analytics"] .topbar{position:sticky}
+html[data-ahp-tool="Scan-Analytics"] .topbar:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--burgundy-600),#d946ef)}
+html[data-ahp-tool="Scan-Analytics"] .card{box-shadow:0 1px 2px rgba(15,27,61,.05),0 14px 30px -20px rgba(15,27,61,.28);overflow:hidden}
+html[data-ahp-tool="Scan-Analytics"] .card-h{background:linear-gradient(180deg,color-mix(in srgb,var(--burgundy-500) 5%,var(--paper)),var(--paper))}
+html[data-ahp-tool="Scan-Analytics"] .btn{border-radius:11px;font-weight:600;transition:transform .15s,box-shadow .15s,border-color .15s}
+html[data-ahp-tool="Scan-Analytics"] .btn:hover{transform:translateY(-1px)}
+html[data-ahp-tool="Scan-Analytics"] .btn.primary{background:linear-gradient(135deg,var(--burgundy-600),#d946ef);border-color:transparent;box-shadow:0 10px 22px -10px var(--burgundy-600)}
+html[data-ahp-tool="Scan-Analytics"] .tabs button{font-weight:600;padding:11px 15px}
+html[data-ahp-tool="Scan-Analytics"] .dropzone{border-width:2px;border-color:color-mix(in srgb,var(--burgundy-500) 45%,var(--line-2));transition:border-color .15s,background .15s}
+html[data-ahp-tool="Scan-Analytics"] .dropzone:hover{border-color:var(--burgundy-500);background:color-mix(in srgb,var(--burgundy-500) 8%,var(--sunk))}
+html[data-ahp-tool="Scan-Analytics"] input:focus,html[data-ahp-tool="Scan-Analytics"] select:focus,html[data-ahp-tool="Scan-Analytics"] textarea:focus{outline:0;border-color:var(--burgundy-500);box-shadow:0 0 0 4px color-mix(in srgb,var(--burgundy-500) 22%,transparent)}
+html[data-ahp-tool="Scan-Analytics"] table{font-variant-numeric:tabular-nums}
+@media print{html[data-ahp-tool="Scan-Analytics"] .card{box-shadow:none}html[data-ahp-tool="Scan-Analytics"] body{background:#fff}}
+
+/* ---- Travel Route Planner (operations: orange / yellow) ---- */
+html[data-ahp-tool="travel-planner"]{--radius:18px;--radius-sm:12px;--radius-lg:24px;--font-display:"Plus Jakarta Sans","Poppins",-apple-system,Segoe UI,sans-serif;--font-body:"Inter",-apple-system,Segoe UI,sans-serif}
+html[data-ahp-tool="travel-planner"] body{
+  background:radial-gradient(900px 420px at 92% -120px,color-mix(in srgb,var(--pts-blue-bright) 16%,transparent),transparent 70%),
+             radial-gradient(800px 380px at 10% 100%,color-mix(in srgb,var(--pts-orange) 12%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+html[data-ahp-tool="travel-planner"] .topbar{position:sticky}
+html[data-ahp-tool="travel-planner"] .topbar:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--pts-blue),var(--pts-orange))}
+html[data-ahp-tool="travel-planner"] .nav-item{transition:background .15s,color .15s,transform .15s}
+html[data-ahp-tool="travel-planner"] .nav-item:hover{transform:translateX(2px)}
+html[data-ahp-tool="travel-planner"] .nav-item.active{background:linear-gradient(135deg,var(--pts-blue),var(--pts-blue-bright));color:#fff;box-shadow:0 10px 20px -10px var(--pts-blue)}
+html[data-ahp-tool="travel-planner"] .card{box-shadow:var(--shadow-md)}
+html[data-ahp-tool="travel-planner"] .btn{transition:transform .15s,box-shadow .15s,filter .15s}
+html[data-ahp-tool="travel-planner"] .btn:hover:not(:disabled){transform:translateY(-2px)}
+html[data-ahp-tool="travel-planner"] .btn-primary{box-shadow:0 10px 22px -10px var(--pts-blue)}
+html[data-ahp-tool="travel-planner"] input:focus,html[data-ahp-tool="travel-planner"] select:focus,html[data-ahp-tool="travel-planner"] textarea:focus{outline:0;border-color:var(--pts-blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--pts-blue) 22%,transparent)}
+html[data-ahp-tool="travel-planner"] table{font-variant-numeric:tabular-nums}
+
+/* ---- Inventory Verification (New and Legacy): inventory green / teal ---- */
+html[data-ahp-tool^="inventory-verification"] body{
+  background:radial-gradient(900px 420px at 92% -120px,color-mix(in srgb,var(--brand-blue) 14%,transparent),transparent 70%),
+             radial-gradient(800px 380px at -8% 80px,color-mix(in srgb,var(--navy) 9%,transparent),transparent 70%),var(--paper);background-attachment:fixed}
+html[data-ahp-tool^="inventory-verification"] .card,html[data-ahp-tool^="inventory-verification"] .panel{border-radius:22px;box-shadow:0 1px 2px rgba(15,27,61,.05),0 14px 30px -20px rgba(15,27,61,.28)}
+html[data-ahp-tool^="inventory-verification"] .btn:hover:not(:disabled){transform:translateY(-2px)}
+html[data-ahp-tool^="inventory-verification"] .dropzone{border-radius:18px;transition:border-color .15s,background .15s,transform .15s}
+html[data-ahp-tool^="inventory-verification"] .dropzone:hover{transform:translateY(-2px);border-color:var(--brand-blue)}
+html[data-ahp-tool^="inventory-verification"] input:focus,html[data-ahp-tool^="inventory-verification"] select:focus,html[data-ahp-tool^="inventory-verification"] textarea:focus{outline:0;border-color:var(--brand-blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand-blue) 22%,transparent)}
+html[data-ahp-tool^="inventory-verification"] table{font-variant-numeric:tabular-nums}
+html[data-ahp-tool^="inventory-verification"] tbody tr:hover td{background:color-mix(in srgb,var(--brand-blue) 7%,transparent)}
+
+/* ---- ProTEAM ReportIQ (reporting frame only; report colours stay client-configurable) ---- */
+html[data-ahp-tool="Proteam-reports-IQ"]{--radius:18px;--radius-sm:12px}
+html[data-ahp-tool="Proteam-reports-IQ"] body{
+  background:radial-gradient(900px 420px at 92% -120px,color-mix(in srgb,var(--brand-accent) 14%,transparent),transparent 70%),
+             radial-gradient(800px 380px at -8% 80px,color-mix(in srgb,var(--brand-primary) 12%,transparent),transparent 70%),var(--paper);background-attachment:fixed}
+html[data-ahp-tool="Proteam-reports-IQ"] .topbar{box-shadow:0 1px 0 var(--line)}
+html[data-ahp-tool="Proteam-reports-IQ"] .topbar:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--brand-primary),var(--brand-accent))}
+html[data-ahp-tool="Proteam-reports-IQ"] .panel{border-radius:22px;box-shadow:0 1px 2px rgba(15,27,61,.05),0 16px 34px -22px rgba(15,27,61,.3)}
+html[data-ahp-tool="Proteam-reports-IQ"] .step-pill{border-radius:14px;transition:transform .15s,border-color .15s}
+html[data-ahp-tool="Proteam-reports-IQ"] .step-pill:hover{transform:translateY(-2px)}
+html[data-ahp-tool="Proteam-reports-IQ"] .btn{border-radius:12px;transition:transform .15s,box-shadow .15s,filter .15s}
+html[data-ahp-tool="Proteam-reports-IQ"] .btn:hover:not(:disabled){transform:translateY(-2px)}
+html[data-ahp-tool="Proteam-reports-IQ"] .btn-primary{background:linear-gradient(135deg,var(--brand-primary),color-mix(in srgb,var(--brand-primary) 55%,var(--brand-accent)));box-shadow:0 10px 22px -10px var(--brand-primary)}
+html[data-ahp-tool="Proteam-reports-IQ"] .dropzone{border-radius:22px;transition:border-color .15s,background .15s,transform .15s}
+html[data-ahp-tool="Proteam-reports-IQ"] .dropzone:hover{transform:translateY(-2px);border-color:var(--brand-primary);background:color-mix(in srgb,var(--brand-primary) 6%,var(--paper))}
+html[data-ahp-tool="Proteam-reports-IQ"] input:focus,html[data-ahp-tool="Proteam-reports-IQ"] select:focus,html[data-ahp-tool="Proteam-reports-IQ"] textarea:focus{outline:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--brand-primary) 22%,transparent)}
+
+/* ---- RetailIQ Audit Intelligence (frame only) ---- */
+html[data-ahp-tool="Retail_IQ-Audit_Intelligence"] body{
+  background:radial-gradient(900px 420px at 92% -120px,color-mix(in srgb,var(--ri-highlight) 13%,transparent),transparent 70%),var(--ri-bg);background-attachment:fixed}
+html[data-ahp-tool="Retail_IQ-Audit_Intelligence"] .card,html[data-ahp-tool="Retail_IQ-Audit_Intelligence"] .upload-card{border-radius:18px;box-shadow:0 1px 2px rgba(15,27,61,.05),0 14px 30px -20px rgba(15,27,61,.28)}
+html[data-ahp-tool="Retail_IQ-Audit_Intelligence"] .btn{border-radius:11px;transition:transform .15s,box-shadow .15s}
+html[data-ahp-tool="Retail_IQ-Audit_Intelligence"] .btn:hover:not(:disabled){transform:translateY(-2px)}
+html[data-ahp-tool="Retail_IQ-Audit_Intelligence"] .nav-item{transition:background .15s,padding .15s}
+html[data-ahp-tool="Retail_IQ-Audit_Intelligence"] .upload-card{transition:transform .15s,border-color .15s}
+html[data-ahp-tool="Retail_IQ-Audit_Intelligence"] .upload-card:hover{transform:translateY(-2px)}
+html[data-ahp-tool="Retail_IQ-Audit_Intelligence"] input:focus,html[data-ahp-tool="Retail_IQ-Audit_Intelligence"] select:focus,html[data-ahp-tool="Retail_IQ-Audit_Intelligence"] textarea:focus{outline:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--ri-accent) 22%,transparent)}
+
+/* ---- the "Back to Audit HUB Pro" pill moves to the bottom right where a sidebar sits at the bottom left ---- */
+html[data-ahp-tool="travel-planner"] #ahp-back,html[data-ahp-tool="Retail_IQ-Audit_Intelligence"] #ahp-back,html[data-ahp-tool="Scan-Analytics"] #ahp-back{left:auto;right:14px}

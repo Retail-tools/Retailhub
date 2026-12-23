@@ -1580,12 +1580,12 @@ function renderResults(){
   </table>`;
 
   const catSel = document.getElementById('categoryFilter');
-  catSel.innerHTML = '<option value="">All categories</option>' + [...new Set(reportRows.map(r=>r.category))].sort().map(c=>`<option value="${c}">${c}</option>`).join('');
+  catSel.innerHTML = '<option value="">All categories</option>' + [...new Set(reportRows.map(r=>r.category))].sort().map(c=>`<option value="${String(c).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}">${String(c).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}</option>`).join('');
 
   renderAdditionalAnalysis();
 
   const genderSel = document.getElementById('genderFilter');
-  genderSel.innerHTML = '<option value="">All genders</option>' + [...new Set(reportRows.map(r=>r.gender).filter(g=>g))].sort().map(g=>`<option value="${g}">${g}</option>`).join('');
+  genderSel.innerHTML = '<option value="">All genders</option>' + [...new Set(reportRows.map(r=>r.gender).filter(g=>g))].sort().map(g=>`<option value="${String(g).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}">${String(g).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}</option>`).join('');
 
   renderCorrectionsPanel();
   renderTable();
@@ -2438,7 +2438,10 @@ function downloadTemplate(kind){
 (function(){
   try{
     const el = document.getElementById('hdrDate');
-    if(el) el.textContent = new Date().toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'});
+    if(el){
+      const tick = function(){ el.textContent = new Date().toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true}).toUpperCase(); };
+      tick(); setInterval(tick, 1000);   // live date and time
+    }
   }catch(err){}
 })();
 
