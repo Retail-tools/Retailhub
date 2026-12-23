@@ -1,0 +1,28 @@
+{
+  "id": "darkstore-audit",
+  "order": 14,
+  "name": "Dark Store Audit Report Builder",
+  "description": "Compare before and after WMS stock, add offline stock and download the dark store audit report in Excel.",
+  "category": "reporting",
+  "icon": "store",
+  "version": "1.0",
+  "featured": false,
+  "badge": "new",
+  "popularity": 88,
+  "tags": ["dark store", "wms", "stock variance", "audit report", "offline stock", "excel report"],
+  "capabilities": [
+    "Before and after stock comparison",
+    "Bin, barcode, bin + SKU and brand wise variance",
+    "Offline (non-WMS) stock by category",
+    "Formatted Excel report with summary sheet"
+  ],
+  "bestFor": [
+    "Dark store stock audits",
+    "WMS book vs physical stock reconciliation",
+    "Client-ready audit reports"
+  ],
+  "stages": ["reconcile", "report"],
+  "createdDate": "2026-12-22",
+  "updatedDate": "2026-12-22",
+  "status": "active"
+}
